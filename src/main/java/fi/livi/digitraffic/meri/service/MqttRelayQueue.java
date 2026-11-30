@@ -17,7 +17,7 @@ import org.springframework.stereotype.Component;
 import fi.livi.digitraffic.meri.config.MqttConfiguration;
 
 @Component
-@ConditionalOnExpression("'${app.type}' == 'daemon' and '${config.test}' != 'true' and ('${ais.mqtt.enabled}' == 'true' or '${sse.mqtt.enabled}' == 'true')")
+@ConditionalOnExpression("'${app.type}' == 'daemon' and '${config.test}' != 'true' and '${ais.mqtt.enabled}' == 'true'")
 public class MqttRelayQueue {
     private static final Logger logger = LoggerFactory.getLogger(MqttRelayQueue.class);
 
@@ -26,7 +26,7 @@ public class MqttRelayQueue {
     private final BlockingQueue<Triple<String, String, StatisticsType>> messageList = new LinkedBlockingQueue<>();
     private final LongAccumulator maxQueueLength = new LongAccumulator(Long::max, 0L);
 
-    public enum StatisticsType {AIS_LOCATION, AIS_METADATA, SSE, STATUS}
+    public enum StatisticsType {AIS_LOCATION, AIS_METADATA, STATUS}
 
     private static final Integer QOS = 0;
 

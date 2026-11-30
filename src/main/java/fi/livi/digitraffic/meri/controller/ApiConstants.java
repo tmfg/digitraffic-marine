@@ -14,11 +14,6 @@ public final class ApiConstants {
 
     public static final String API_PORT_CALL = API + "/port-call";
 
-    /** SSE */
-
-    public static final String SSE_V1_TAG = "SSE V1";
-    public static final String API_SSE = API + "/sse";
-    
     /** AIS */
     public static final String AIS_V1_TAG = "AIS V1";
     public static final String API_AIS = API + "/ais";

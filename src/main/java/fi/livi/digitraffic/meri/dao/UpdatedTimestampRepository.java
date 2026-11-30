@@ -21,7 +21,6 @@ public interface UpdatedTimestampRepository extends SqlRepository {
         PORT_METADATA,
         PORT_VESSEL_DETAILS,
         PORT_VESSEL_DETAILS_CHECK,
-        SSE_DATA,
         WN_LOCATION,
         WN_LOCATION_CHECK,
         WN_VESSEL,

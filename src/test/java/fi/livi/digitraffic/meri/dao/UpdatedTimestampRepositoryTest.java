@@ -1,6 +1,6 @@
 package fi.livi.digitraffic.meri.dao;
 
-import static fi.livi.digitraffic.meri.dao.UpdatedTimestampRepository.UpdatedName.SSE_DATA;
+import static fi.livi.digitraffic.meri.dao.UpdatedTimestampRepository.UpdatedName.PORT_CALLS;
 
 import java.time.Instant;
 
@@ -21,9 +21,9 @@ public class UpdatedTimestampRepositoryTest extends AbstractDaemonTestBase {
     public void testUpdate() {
         final Instant aika = Instant.now();
 
-        updatedTimestampRepository.setUpdated(SSE_DATA, aika, "testi");
+        updatedTimestampRepository.setUpdated(PORT_CALLS, aika, "testi");
 
-        final Instant response = updatedTimestampRepository.findLastUpdated(SSE_DATA);
+        final Instant response = updatedTimestampRepository.findLastUpdated(PORT_CALLS);
 
         // might have different resolution
         AssertUtil.assertTimesEqual(TimeUtil.withoutMillis(aika), TimeUtil.withoutMillis(response));

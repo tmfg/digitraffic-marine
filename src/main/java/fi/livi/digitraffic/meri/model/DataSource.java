@@ -2,8 +2,6 @@ package fi.livi.digitraffic.meri.model;
 
 public enum DataSource {
 
-    SSE_DATA,
-
     PORT_CALL,
     PORT_CALL_V2,
     PORT_CALL_VESSEL_DETAIL,

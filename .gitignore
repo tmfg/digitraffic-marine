@@ -71,12 +71,10 @@ buildNumber.properties
 **/docker-compose.override.yml
 
 /javamelody
-/src/test/resources/sse/post-sse-report-meri-test.sh
 # no_commit tekstin sisältävät tiedostot
 **/*no_commit*
 **/*.tmp
 /pom.xml.versionsBackup
-**/sse_export_test_6.json.gz
 /build
 .gitmodules
 .DS_Store
