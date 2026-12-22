@@ -20,16 +20,6 @@ jobs:
         uses: tmfg/digitraffic-actions@24e33d7e6d14273dde9094c5172e8b440a70440c # log-workflow-inputs/v1
         with:
           inputs: ${{ toJSON(inputs) }}
-      - name: Create parameters.txt
-        run: |
-          echo "User ${{ github.actor }} started install on $(date)" > parameters.txt
-          echo "Environment ${{ github.event.inputs.env }}" >> parameters.txt
-          echo "config-repo-branch ${{ github.event.inputs.config-repo-branch }}" >> parameters.txt
-      - name: Upload parameters.txt
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: parameters.txt
-          path: parameters.txt
   image:
     if: github.repository != 'tmfg/digitraffic-marine'
     runs-on: ubuntu-26.04
