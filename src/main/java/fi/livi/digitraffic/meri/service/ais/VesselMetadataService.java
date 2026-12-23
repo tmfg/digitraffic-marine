@@ -2,11 +2,10 @@ package fi.livi.digitraffic.meri.service.ais;
 
 import static fi.livi.digitraffic.meri.config.MarineCacheConfiguration.CACHE_ALLOWED_MMSI;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
+import com.google.common.collect.ImmutableSet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
@@ -71,7 +70,7 @@ public class VesselMetadataService {
 
         qb.notIn("shipType", FORBIDDEN_SHIP_TYPES);
 
-        return qb.getResults("mmsi");
+        return new HashSet<>(qb.getResults("mmsi"));
     }
 
     @Transactional

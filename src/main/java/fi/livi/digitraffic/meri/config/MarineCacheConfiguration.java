@@ -2,40 +2,33 @@ package fi.livi.digitraffic.meri.config;
 
 import java.util.concurrent.TimeUnit;
 
-import javax.cache.CacheManager;
-import javax.cache.configuration.MutableConfiguration;
-import javax.cache.expiry.CreatedExpiryPolicy;
-import javax.cache.expiry.Duration;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.cache.autoconfigure.JCacheManagerCustomizer;
+import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.cache.caffeine.CaffeineCache;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Role;
 
+import com.github.benmanes.caffeine.cache.Caffeine;
+
+// This doesn't need to be processed or e.g. proxied, so marking it as infrastructure role
+@Role(BeanDefinition.ROLE_INFRASTRUCTURE)
 @Configuration
 @EnableCaching
-public class MarineCacheConfiguration implements JCacheManagerCustomizer {
+public class MarineCacheConfiguration {
     public static final String CACHE_ALLOWED_MMSI = "allowedMmsis";
 
-    private final long allowedMmsisSeconds;
-
-    @Autowired
-    public MarineCacheConfiguration(@Value("${cache.allowedMmsis}") final long allowedMmsisSeconds) {
-        this.allowedMmsisSeconds = allowedMmsisSeconds;
+    @Bean(name = CACHE_ALLOWED_MMSI)
+    public CaffeineCache cacheAllowedMmsis(@Value("${cache.allowedMmsis}") final long durationMs) {
+        return createCache(CACHE_ALLOWED_MMSI, durationMs);
     }
 
-    @Override
-    public void customize(final CacheManager cacheManager) {
-        createCacheIfNeeded(cacheManager, CACHE_ALLOWED_MMSI, allowedMmsisSeconds);
-    }
-
-    private void createCacheIfNeeded(final CacheManager cacheManager, final String cacheName, final long duration) {
-        if (cacheManager.getCache(cacheName) == null) {
-            cacheManager.createCache(cacheName, new MutableConfiguration<>()
-                .setExpiryPolicyFactory(CreatedExpiryPolicy.factoryOf(new Duration(TimeUnit.MILLISECONDS, duration)))
-                .setStoreByValue(false)
-                .setStatisticsEnabled(true));
-        }
+    private static CaffeineCache createCache(final String cacheName, final long expireAfterWriteMs) {
+        return new CaffeineCache(cacheName,
+            Caffeine.newBuilder()
+                .expireAfterWrite(expireAfterWriteMs, TimeUnit.MILLISECONDS)
+                .recordStats()
+                .build());
     }
 }
